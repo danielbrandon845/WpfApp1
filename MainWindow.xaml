@@ -1,0 +1,52 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestion des Contacts" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/> 
+        </Grid.ColumnDefinitions>
+
+        <!-- Colonne de gauche : Recherche + Liste -->
+        <DockPanel Grid.Column="0" Margin="10">
+            <!-- Barre de recherche en haut -->
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="0,0,0,10">
+                <TextBox x:Name="RechercheTextBox" Width="200" Margin="0,0,10,0" 
+                         TextChanged="RechercheTextBox_TextChanged"/>
+                <Button Content="Effacer" Click="EffacerRechercheButton_Click"/>
+            </StackPanel>
+            <!-- Liste des contacts prend le reste de la place -->
+            <ListView x:Name="ContactsListView" SelectionChanged="ContactsListView_SelectionChanged">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Id" Width="50" DisplayMemberBinding="{Binding Id}"/>
+                        <GridViewColumn Header="Nom" Width="120" DisplayMemberBinding="{Binding Nom}"/>
+                        <GridViewColumn Header="Prénom" Width="120" DisplayMemberBinding="{Binding Prenom}"/>
+                        <GridViewColumn Header="Email" Width="150" DisplayMemberBinding="{Binding Email}"/>
+                        <GridViewColumn Header="Téléphone" Width="120" DisplayMemberBinding="{Binding Telephone}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </DockPanel>
+
+        <!-- Colonne de droite : Détails et actions -->
+        <StackPanel Grid.Column="1" Margin="10">
+            <TextBlock Text="Détails du contact" FontWeight="Bold" Margin="0,0,0,10"/>
+            <Label Content="Nom :"/>
+            <TextBox x:Name="NomTextBox" Margin="0,0,0,10"/>
+            <Label Content="Prénom :"/>
+            <TextBox x:Name="PrenomTextBox" Margin="0,0,0,10"/>
+            <Label Content="Email :"/>
+            <TextBox x:Name="EmailTextBox" Margin="0,0,0,10"/>
+            <Label Content="Téléphone :"/>
+            <TextBox x:Name="TelephoneTextBox" Margin="0,0,0,10"/>
+            
+            <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                <Button x:Name="AjouterButton" Content="Ajouter" Width="90" Margin="0,0,10,0" Click="AjouterButton_Click"/>
+                <Button x:Name="ModifierButton" Content="Modifier" Width="90" Margin="0,0,10,0" Click="ModifierButton_Click"/>
+                <Button x:Name="SupprimerButton" Content="Supprimer" Width="90" Click="SupprimerButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
